@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Générateur de Train</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        #resultat { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Générateur de Composition de Train</h1>
+    
+    <button onclick="genererEtAfficherTrain()">Générer un Nouveau Train</button>
+    
+    <div id="resultat">Cliquez sur le bouton pour générer un train.</div>
+
+    <script>
+        function genererEtAfficherTrain() {
+            const composition = genererTrain();
+            const resultatDiv = document.getElementById('resultat');
+            
+            if (composition.length === 0) {
+                resultatDiv.textContent = "Le train n'a aucun wagon.";
+            } else {
+                let texteResultat = `Le train est composé de ${composition.length} wagons :\n`;
+                composition.forEach(wagon => {
+                    texteResultat += `- ${wagon}\n`;
+                });
+                resultatDiv.textContent = texteResultat;
+            }
+        }
+
+        function genererTrain() {
+            // Logique de sélection du nombre de wagons (JS utilise Math.random)
+            const poidsWagons = [0.2, 0.3, 0.3, 0.2];
+            let nombreWagons = 0;
+            let randWagon = Math.random();
+            let cumulPoidsWagon = 0;
+            for (let i = 0; i < poidsWagons.length; i++) {
+                cumulPoidsWagon += poidsWagons[i];
+                if (randWagon < cumulPoidsWagon) {
+                    nombreWagons = i;
+                    break;
+                }
+            }
+
+            const composition = [];
+            let aUnWagonAliments = false;
+            
+            for (let i = 0; i < nombreWagons; i++) {
+                let populationContenu = ['aliments', 'bois', 'articles', 'gravier'];
+                let poidsContenu = [0.1, 0.2, 0.2, 0.5];
+
+                if (aUnWagonAliments) {
+                    populationContenu = ['bois', 'articles', 'gravier'];
+                    poidsContenu = [0.2222, 0.2222, 0.5556]; 
+                }
+
+                // Logique de sélection du contenu (simple helper pour selection pondérée en JS)
+                let contenuWagon = '';
+                let randContenu = Math.random();
+                let cumulPoidsContenu = 0;
+                for (let j = 0; j < poidsContenu.length; j++) {
+                    cumulPoidsContenu += poidsContenu[j];
+                    if (randContenu < cumulPoidsContenu) {
+                        contenuWagon = populationContenu[j];
+                        break;
+                    }
+                }
+                
+                if (contenuWagon === 'aliments') {
+                    aUnWagonAliments = true;
+                }
+                
+                composition.push(`Wagon ${i + 1}: ${contenuWagon}`);
+            }
+            
+            return composition;
+        }
+    </script>
+</body>
+</html>
